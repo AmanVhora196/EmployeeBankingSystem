@@ -1,34 +1,33 @@
-# Employee Banking Management System (EBMS)
+# Employee Banking Management System
 
-A simple Spring Boot + Thymeleaf + SQL Server project that implements the features from your plan/proposal/design.
+Employee Banking Management System (EBMS) is a Spring Boot web application developed as a college project to simulate core banking operations performed by bank employees.
 
-## Prereqs
-- JDK 17
-- IntelliJ IDEA
-- SQL Server (SSMS)
-- Maven (or use IntelliJ's bundled Maven)
+## Technologies Used
 
-## Quick Start
-1) In SSMS, create DB (once):
-   - Open `ebms.sql` and run it to create `EmployeeBankDB` (or create manually).
+* Java 17
+* Spring Boot
+* Thymeleaf
+* SQL Server
+* Maven
 
-2) Open this folder in IntelliJ.
-3) Update `src/main/resources/application.properties` with your SQL Server username/password if needed.
-4) Run the app:
-   - Maven panel → Lifecycle → `clean` then `install`
-   - Run `EmployeeBankingSystemApplication`
-5) Login:
-   - Username: `employee`
-   - Password: `password`
+## Features
 
-## Modules
-- Dashboard: totals for customers/accounts/loans/fraud
-- Customers: add/delete customers
-- Accounts: open/modify/close
-- Loans: apply, change status
-- Cards: apply, lock, replace
-- Fraud: report, resolve
+* Employee login and authentication
+* Customer management
+* Account creation and maintenance
+* Loan application and status management
+* Credit and debit card management
+* Fraud reporting and resolution
+* Dashboard with banking statistics
 
-> Notes:
-> - Authentication uses in-memory user for simplicity. Swap to DB users later if desired.
-> - Entities create tables automatically (`spring.jpa.hibernate.ddl-auto=update`).
+## Project Structure
+
+* Controllers – Request handling and business workflows
+* Models – Banking entities and data models
+* Services – Application business logic
+* Repositories – Database operations
+* Views – Thymeleaf user interface templates
+
+## Purpose
+
+This project was completed as a college software development project to demonstrate Spring Boot development, database integration, MVC architecture, and banking system workflows.
