@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Accounts</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/customers">Customers</a>
+    <a href="/accounts">Accounts</a>
+    <a href="/loans">Loans</a>
+    <a href="/cards">Cards</a>
+    <a href="/fraud">Fraud</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+<main>
+  <h2>Accounts</h2>
+  <form th:action="@{/accounts/open}" method="post" class="grid">
+    <input name="customerId" placeholder="Customer ID" required>
+    <input name="type" placeholder="Type (SAVINGS/CHECKING)" required>
+    <button type="submit">Open Account</button>
+  </form>
+
+  <table>
+    <thead><tr><th>ID</th><th>CustomerId</th><th>Type</th><th>Balance</th><th>Active</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr th:each="a : ${accounts}">
+        <td th:text="${a.id}">1</td>
+        <td th:text="${a.customer.id}">1</td>
+        <td th:text="${a.type}">SAVINGS</td>
+        <td th:text="${a.balance}">0.00</td>
+        <td th:text="${a.active}">true</td>
+        <td>
+          <form th:action="@{'/accounts/' + ${a.id} + '/modify'}" method="post" class="inline">
+            <input name="type" placeholder="Type" th:value="${a.type}">
+            <label>Active <input type="checkbox" name="active" th:checked="${a.active}"></label>
+            <button type="submit">Save</button>
+          </form>
+          <a th:href="@{'/accounts/' + ${a.id} + '/close'}">Close</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

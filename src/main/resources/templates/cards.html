@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Cards</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/customers">Customers</a>
+    <a href="/accounts">Accounts</a>
+    <a href="/loans">Loans</a>
+    <a href="/cards">Cards</a>
+    <a href="/fraud">Fraud</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+<main>
+  <h2>Credit Cards</h2>
+  <form th:action="@{/cards/apply}" method="post" class="grid">
+    <input name="customerId" placeholder="Customer ID" required>
+    <input name="cardNumber" placeholder="Card Number" required>
+    <button type="submit">Apply</button>
+  </form>
+  <table>
+    <thead><tr><th>ID</th><th>CustomerId</th><th>CardNumber</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr th:each="c : ${cards}">
+        <td th:text="${c.id}">1</td>
+        <td th:text="${c.customer.id}">1</td>
+        <td th:text="${c.cardNumber}">****</td>
+        <td th:text="${c.status}">ACTIVE</td>
+        <td>
+          <a th:href="@{'/cards/' + ${c.id} + '/lock'}">Lock</a>
+          <form th:action="@{'/cards/' + ${c.id} + '/replace'}" method="post" class="inline">
+            <input name="newCardNumber" placeholder="New Card Number">
+            <button type="submit">Replace</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

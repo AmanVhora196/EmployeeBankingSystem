@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Fraud</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/customers">Customers</a>
+    <a href="/accounts">Accounts</a>
+    <a href="/loans">Loans</a>
+    <a href="/cards">Cards</a>
+    <a href="/fraud">Fraud</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+<main>
+  <h2>Fraud Reports</h2>
+  <form th:action="@{/fraud/report}" method="post" class="grid">
+    <input name="customerId" placeholder="Customer ID" required>
+    <input name="cardNumber" placeholder="Card Number" required>
+    <input name="description" placeholder="Description" required>
+    <button type="submit">Report</button>
+  </form>
+  <table>
+    <thead><tr><th>ID</th><th>CustomerId</th><th>Card</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr th:each="r : ${reports}">
+        <td th:text="${r.id}">1</td>
+        <td th:text="${r.customer.id}">1</td>
+        <td th:text="${r.cardNumber}">****</td>
+        <td th:text="${r.status}">OPEN</td>
+        <td><a th:href="@{'/fraud/' + ${r.id} + '/resolve'}">Resolve</a></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

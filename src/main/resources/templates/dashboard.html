@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>EBMS Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+  <h1>Employee Banking Management System</h1>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/customers">Customers</a>
+    <a href="/accounts">Accounts</a>
+    <a href="/loans">Loans</a>
+    <a href="/cards">Cards</a>
+    <a href="/fraud">Fraud</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+<main>
+  <section class="stats">
+    <div class="card">Total Customers: <b th:text="${totalCustomers}">0</b></div>
+    <div class="card">Total Accounts: <b th:text="${totalAccounts}">0</b></div>
+    <div class="card">Total Loans: <b th:text="${totalLoans}">0</b></div>
+    <div class="card">Open Fraud Reports: <b th:text="${openFrauds}">0</b></div>
+  </section>
+</main>
+</body>
+</html>

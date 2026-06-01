@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Customers</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/customers">Customers</a>
+    <a href="/accounts">Accounts</a>
+    <a href="/loans">Loans</a>
+    <a href="/cards">Cards</a>
+    <a href="/fraud">Fraud</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+<main>
+  <h2>Customers</h2>
+  <form th:action="@{/customers}" method="post" class="grid">
+    <input name="firstName" placeholder="First Name" required>
+    <input name="lastName" placeholder="Last Name" required>
+    <input name="email" placeholder="Email">
+    <input name="phone" placeholder="Phone">
+    <button type="submit">Add Customer</button>
+  </form>
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr th:each="c : ${customers}">
+        <td th:text="${c.id}">1</td>
+        <td th:text="${c.firstName + ' ' + c.lastName}">Name</td>
+        <td th:text="${c.email}">email</td>
+        <td th:text="${c.phone}">phone</td>
+        <td><a th:href="@{'/customers/' + ${c.id} + '/delete'}">Delete</a></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

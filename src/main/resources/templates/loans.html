@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Loans</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/customers">Customers</a>
+    <a href="/accounts">Accounts</a>
+    <a href="/loans">Loans</a>
+    <a href="/cards">Cards</a>
+    <a href="/fraud">Fraud</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+<main>
+  <h2>Loans</h2>
+  <form th:action="@{/loans/apply}" method="post" class="grid">
+    <input name="customerId" placeholder="Customer ID" required>
+    <input name="amount" placeholder="Amount" required>
+    <button type="submit">Apply</button>
+  </form>
+  <table>
+    <thead><tr><th>ID</th><th>CustomerId</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr th:each="l : ${loans}">
+        <td th:text="${l.id}">1</td>
+        <td th:text="${l.customer.id}">1</td>
+        <td th:text="${l.amount}">1000</td>
+        <td th:text="${l.status}">APPLIED</td>
+        <td>
+          <form th:action="@{'/loans/' + ${l.id} + '/status'}" method="post" class="inline">
+            <select name="status">
+              <option>APPLIED</option>
+              <option>APPROVED</option>
+              <option>REJECTED</option>
+            </select>
+            <button type="submit">Update</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
